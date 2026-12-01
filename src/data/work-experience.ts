@@ -14,7 +14,7 @@ export const workExperience: WorkExperience[] = [
 		company: 'OKE',
 		period: 'Jan 2026 — present',
 		location: 'Remote',
-		role: 'Frontend Engineer',
+		role: 'Fullstack Engineer',
 		website: 'https://oke.pl/',
 		icon: '/company-icons/oke.png',
 		items: [
