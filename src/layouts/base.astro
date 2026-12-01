@@ -47,6 +47,13 @@ const ogImage = new URL('/og.png', Astro.site ?? Astro.url.origin).href;
 		<meta name="twitter:image" content={ogImage} />
 		<Theme />
 		<ClientRouter />
+		<script
+			is:inline
+			defer
+			src="https://cloud.umami.is/script.js"
+			data-website-id="a1d35fe7-1ae4-400c-8cd5-02e80de84f73"
+			data-domains="damitzi.com"
+		></script>
 		<script is:inline>
 			// Mark the document once a view transition occurs so first-load-only
 			// animations don't re-run on client-side navigation. Must run after
