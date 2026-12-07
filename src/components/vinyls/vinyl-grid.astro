@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
-import VinylPng from '@/assets/black-vinyl.png';
-import CdPng from '@/assets/clear-cd.png';
-import { VINYLS_BASE_PATH } from '@/lib/vinyls';
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import VinylPng from "@/assets/black-vinyl.png";
+import CdPng from "@/assets/clear-cd.png";
+import { VINYLS_BASE_PATH } from "@/lib/vinyls";
 
 interface Props {
-	releases: CollectionEntry<'vinyls'>[];
+	releases: CollectionEntry<"vinyls">[];
 	// Listing page the grid lives on, passed to detail pages so their
 	// breadcrumb can link back to it.
 	from: string;
@@ -14,7 +14,7 @@ interface Props {
 
 const { releases, from } = Astro.props;
 
-const isVinyl = (formats: string[]) => formats.includes('Vinyl');
+const isVinyl = (formats: string[]) => formats.includes("Vinyl");
 const detailHref = (id: string) =>
 	from === VINYLS_BASE_PATH
 		? `${VINYLS_BASE_PATH}/${id}`
@@ -38,7 +38,7 @@ const detailHref = (id: string) =>
 		/>
 		<Image
 			src={isVinyl(release.data.formats) ? VinylPng : CdPng}
-			alt={isVinyl(release.data.formats) ? 'A black vinyl record' : 'A clear CD'}
+			alt={isVinyl(release.data.formats) ? "A black vinyl record" : "A clear CD"}
 			width={200}
 			height={200}
 			widths={[200, 400]}

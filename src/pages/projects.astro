@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '@/layouts/base.astro';
-import ProjectCard from '@/components/project-card.astro';
-import { TypographyH1, TypographyH2, TypographyP } from '@/components/typography';
-import { getCollection } from 'astro:content';
+import BaseLayout from "@/layouts/base.astro";
+import ProjectCard from "@/components/project-card.astro";
+import { TypographyH1, TypographyH2, TypographyP } from "@/components/typography";
+import { getCollection } from "astro:content";
 
-const projects = await getCollection('projects');
-const personalProjects = projects.filter((project) => project.data.category === 'personal');
-const workProjects = projects.filter((project) => project.data.category === 'work');
+const projects = await getCollection("projects");
+const personalProjects = projects.filter((project) => project.data.category === "personal");
+const workProjects = projects.filter((project) => project.data.category === "work");
 ---
 
 <BaseLayout title="Projects" description="Personal and work projects I've built over the years.">

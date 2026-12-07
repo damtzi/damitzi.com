@@ -1,12 +1,12 @@
 ---
-import type { GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
-import BaseLayout from '@/layouts/base.astro';
-import Breadcrumbs from '@/components/shared/breadcrumbs.astro';
-import { TypographyH1 } from '@/components/typography';
-import Pagination from '@/components/vinyls/pagination.astro';
-import SortTabs from '@/components/vinyls/sort-tabs.astro';
-import VinylGrid from '@/components/vinyls/vinyl-grid.astro';
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+import Breadcrumbs from "@/components/shared/breadcrumbs.astro";
+import { TypographyH1 } from "@/components/typography";
+import Pagination from "@/components/vinyls/pagination.astro";
+import SortTabs from "@/components/vinyls/sort-tabs.astro";
+import VinylGrid from "@/components/vinyls/vinyl-grid.astro";
 import {
 	VINYL_SORTS,
 	VINYLS_BASE_PATH,
@@ -14,14 +14,14 @@ import {
 	assertNoReservedSlugs,
 	vinylListingParam,
 	vinylListingPath
-} from '@/lib/vinyls';
+} from "@/lib/vinyls";
 
 // Every sort × page is prerendered:
 //   /music/vinyls                 artist, page 1
 //   /music/vinyls/page/2          artist, page 2
 //   /music/vinyls/recent/page/3   recently added, page 3
 export const getStaticPaths = (async () => {
-	const vinyls = await getCollection('vinyls');
+	const vinyls = await getCollection("vinyls");
 	assertNoReservedSlugs(vinyls);
 
 	const total = vinyls.length;
@@ -53,7 +53,7 @@ export const getStaticPaths = (async () => {
 
 const { sort, releases, currentPage, lastPage, total, start, end } = Astro.props;
 
-const pageSuffix = currentPage > 1 ? ` (page ${currentPage})` : '';
+const pageSuffix = currentPage > 1 ? ` (page ${currentPage})` : "";
 ---
 
 <BaseLayout title={`Vinyls${pageSuffix}`} description="My vinyl and CD collection">

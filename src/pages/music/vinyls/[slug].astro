@@ -1,24 +1,24 @@
 ---
-import type { GetStaticPaths } from 'astro';
-import { Image } from 'astro:assets';
-import { getCollection, type CollectionEntry } from 'astro:content';
-import BaseLayout from '@/layouts/base.astro';
-import Breadcrumbs from '@/components/shared/breadcrumbs.astro';
-import { TypographyH1 } from '@/components/typography';
+import type { GetStaticPaths } from "astro";
+import { Image } from "astro:assets";
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+import Breadcrumbs from "@/components/shared/breadcrumbs.astro";
+import { TypographyH1 } from "@/components/typography";
 
 export const getStaticPaths = (async () => {
-	const vinyls = await getCollection('vinyls');
+	const vinyls = await getCollection("vinyls");
 	return vinyls.map((vinyl) => ({ params: { slug: vinyl.id }, props: { vinyl } }));
 }) satisfies GetStaticPaths;
 
-type Props = { vinyl: CollectionEntry<'vinyls'> };
+type Props = { vinyl: CollectionEntry<"vinyls"> };
 const { vinyl } = Astro.props as Props;
 const { title, artists, released, formats } = vinyl.data;
 ---
 
 <BaseLayout
 	title={title}
-	description={`${title} by ${artists.join(', ')} (${released.slice(0, 4)}), ${formats.join(', ')}. From my record collection.`}
+	description={`${title} by ${artists.join(", ")} (${released.slice(0, 4)}), ${formats.join(", ")}. From my record collection.`}
 >
 	<div class="flex flex-col gap-2">
 		<TypographyH1>{vinyl.data.title}</TypographyH1>
@@ -44,19 +44,19 @@ const { title, artists, released, formats } = vinyl.data;
 				</div>
 				<div class="flex flex-col">
 					<span class="text-sm text-muted">Artist</span>
-					<span>{vinyl.data.artists.join(', ')}</span>
+					<span>{vinyl.data.artists.join(", ")}</span>
 				</div>
 				<div class="flex flex-col">
 					<span class="text-sm text-muted">Label</span>
-					<span>{vinyl.data.labels.join(', ')}</span>
+					<span>{vinyl.data.labels.join(", ")}</span>
 				</div>
 				<div class="flex flex-col">
 					<span class="text-sm text-muted">Format</span>
-					<span>{vinyl.data.formats.join(', ')}</span>
+					<span>{vinyl.data.formats.join(", ")}</span>
 				</div>
 				<div class="flex flex-col">
 					<span class="text-sm text-muted">Genres</span>
-					<span>{vinyl.data.genres.join(', ')}</span>
+					<span>{vinyl.data.genres.join(", ")}</span>
 				</div>
 				<div class="flex flex-col">
 					<span class="text-sm text-muted">Released</span>
@@ -68,13 +68,13 @@ const { title, artists, released, formats } = vinyl.data;
 </BaseLayout>
 
 <script>
-	import { isVinylListingPath } from '@/lib/vinyls';
+	import { isVinylListingPath } from "@/lib/vinyls";
 
 	// Listing pages link here with ?from=<listing path> so the "Vinyls"
 	// breadcrumb returns to the same sort + page. Only known listing paths
 	// are accepted.
-	document.addEventListener('astro:page-load', () => {
-		const from = new URLSearchParams(window.location.search).get('from');
+	document.addEventListener("astro:page-load", () => {
+		const from = new URLSearchParams(window.location.search).get("from");
 		if (!from || !isVinylListingPath(from)) return;
 
 		const link = document.querySelector<HTMLAnchorElement>('a[data-breadcrumb="vinyls"]');

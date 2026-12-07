@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { tick } from 'svelte';
-	import { springTimeAt } from '@/lib/spring';
-	import { cn } from '@/lib/utils';
+	import { tick } from "svelte";
+	import { springTimeAt } from "@/lib/spring";
+	import { cn } from "@/lib/utils";
 
 	type NavLink = { href: string; label: string; match: (path: string) => boolean };
 
 	const links: NavLink[] = [
-		{ href: '/', label: 'Home', match: (p) => p === '/' },
-		{ href: '/about', label: 'About', match: (p) => p === '/about' },
-		{ href: '/projects', label: 'Projects', match: (p) => p === '/projects' },
-		{ href: '/hobbies', label: 'Hobbies', match: (p) => p === '/hobbies' },
-		{ href: '/music', label: 'Music', match: (p) => p.includes('/music') },
-		{ href: '/bread', label: 'Bread', match: (p) => p.includes('/bread') },
-		{ href: '/socials', label: 'Socials', match: (p) => p === '/socials' }
+		{ href: "/", label: "Home", match: (p) => p === "/" },
+		{ href: "/about", label: "About", match: (p) => p === "/about" },
+		{ href: "/projects", label: "Projects", match: (p) => p === "/projects" },
+		{ href: "/hobbies", label: "Hobbies", match: (p) => p === "/hobbies" },
+		{ href: "/music", label: "Music", match: (p) => p.includes("/music") },
+		{ href: "/bread", label: "Bread", match: (p) => p.includes("/bread") },
+		{ href: "/socials", label: "Socials", match: (p) => p === "/socials" }
 	];
 
 	// The open panel's top edge sweeps up the list (8px padding, 44px rows,
@@ -38,7 +38,7 @@
 		isOpen = false;
 	};
 	const closeOnEscape = (event: KeyboardEvent) => {
-		if (event.key === 'Escape' && isOpen) {
+		if (event.key === "Escape" && isOpen) {
 			closeMenu();
 			triggerElement.focus();
 		}
@@ -47,15 +47,15 @@
 		if (isOpen && !menuElement.contains(event.target as Node)) closeMenu();
 	};
 	const closeOnNavigation = (document: Document) => {
-		document.addEventListener('astro:before-swap', closeMenu);
-		return () => document.removeEventListener('astro:before-swap', closeMenu);
+		document.addEventListener("astro:before-swap", closeMenu);
+		return () => document.removeEventListener("astro:before-swap", closeMenu);
 	};
 
 	const toggleMenu = async () => {
 		isOpen = !isOpen;
 		if (isOpen) {
 			await tick();
-			menuElement.querySelector<HTMLAnchorElement>('nav a')?.focus({ preventScroll: true });
+			menuElement.querySelector<HTMLAnchorElement>("nav a")?.focus({ preventScroll: true });
 		}
 	};
 </script>
@@ -91,18 +91,18 @@
 					<li class="item" style:--reveal-delay="{revealDelays[i]}ms">
 						<a
 							href={link.href}
-							aria-current={isActive ? 'page' : undefined}
+							aria-current={isActive ? "page" : undefined}
 							onclick={closeMenu}
 							class={cn(
-								'flex min-h-11 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors duration-150 ease-out hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent dark:hover:bg-foreground/7',
-								isActive && 'text-foreground'
+								"flex min-h-11 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors duration-150 ease-out hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent dark:hover:bg-foreground/7",
+								isActive && "text-foreground"
 							)}
 						>
 							<span
 								aria-hidden="true"
 								class={cn(
-									'size-1.5 shrink-0 rounded-full',
-									isActive ? 'bg-accent' : 'bg-transparent'
+									"size-1.5 shrink-0 rounded-full",
+									isActive ? "bg-accent" : "bg-transparent"
 								)}
 							></span>
 							{link.label}
@@ -234,7 +234,7 @@
 		);
 		transition: clip-path 440ms var(--spring-close);
 	}
-	[data-open='true'] .surface {
+	[data-open="true"] .surface {
 		clip-path: inset(var(--gutter) round 20px);
 		transition: clip-path 820ms var(--spring-open);
 	}
@@ -250,7 +250,7 @@
 			filter 100ms ease-out,
 			translate 100ms ease-out;
 	}
-	[data-open='true'] .item {
+	[data-open="true"] .item {
 		opacity: 1;
 		filter: blur(0);
 		translate: 0 0;
@@ -304,22 +304,22 @@
 	.bar-bottom {
 		bottom: 0;
 	}
-	[data-open='true'] .bar {
+	[data-open="true"] .bar {
 		transition:
 			translate 140ms var(--ease-out-expo),
 			rotate 600ms var(--spring-open) 110ms,
 			opacity 100ms ease-out,
 			scale 140ms var(--ease-out-expo);
 	}
-	[data-open='true'] .bar-top {
+	[data-open="true"] .bar-top {
 		translate: 0 5.25px;
 		rotate: 45deg;
 	}
-	[data-open='true'] .bar-bottom {
+	[data-open="true"] .bar-bottom {
 		translate: 0 -5.25px;
 		rotate: -45deg;
 	}
-	[data-open='true'] .bar-middle {
+	[data-open="true"] .bar-middle {
 		opacity: 0;
 		scale: 0.3 1;
 	}
@@ -339,7 +339,7 @@
 			filter 150ms ease-out,
 			scale 150ms ease-out;
 	}
-	.label[data-show='true'] {
+	.label[data-show="true"] {
 		opacity: 1;
 		filter: blur(0);
 		scale: 1;
@@ -348,11 +348,11 @@
 	/* Reduced motion: no morph, travel, rotation, or stagger; fades only. */
 	@media (prefers-reduced-motion: reduce) {
 		.surface,
-		[data-open='true'] .surface {
+		[data-open="true"] .surface {
 			transition: none;
 		}
 		.item,
-		[data-open='true'] .item {
+		[data-open="true"] .item {
 			translate: 0 0;
 			filter: none;
 			transition-delay: 0ms;
@@ -361,7 +361,7 @@
 			scale: 1;
 		}
 		.bar,
-		[data-open='true'] .bar {
+		[data-open="true"] .bar {
 			transition: opacity 150ms ease;
 		}
 		.label {

@@ -1,14 +1,14 @@
 ---
-import '@/styles/global.css';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/lora';
-import '@fontsource/ibm-plex-mono';
+import "@/styles/global.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/lora";
+import "@fontsource/ibm-plex-mono";
 
-import { ClientRouter } from 'astro:transitions';
-import FloatingNav from '@/components/floating-nav.svelte';
-import Footer from '@/components/footer.astro';
-import Header from '@/components/header.astro';
-import Theme from '@/components/theme.astro';
+import { ClientRouter } from "astro:transitions";
+import FloatingNav from "@/components/floating-nav.svelte";
+import Footer from "@/components/footer.astro";
+import Header from "@/components/header.astro";
+import Theme from "@/components/theme.astro";
 
 interface Props {
 	/** Omit on the home page, which is titled with just the name. */
@@ -18,8 +18,8 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
-const fullTitle = title ? `${title} | Damian Tziamtzis` : 'Damian Tziamtzis';
-const ogImage = new URL('/og.png', Astro.site ?? Astro.url.origin).href;
+const fullTitle = title ? `${title} | Damian Tziamtzis` : "Damian Tziamtzis";
+const ogImage = new URL("/og.png", Astro.site ?? Astro.url.origin).href;
 ---
 
 <html lang="en">
@@ -58,8 +58,8 @@ const ogImage = new URL('/og.png', Astro.site ?? Astro.url.origin).href;
 			// Mark the document once a view transition occurs so first-load-only
 			// animations don't re-run on client-side navigation. Must run after
 			// the swap, since Astro overwrites <html> attributes during it.
-			document.addEventListener('astro:after-swap', () => {
-				document.documentElement.setAttribute('data-navigated', '');
+			document.addEventListener("astro:after-swap", () => {
+				document.documentElement.setAttribute("data-navigated", "");
 			});
 		</script>
 	</head>

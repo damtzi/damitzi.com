@@ -1,14 +1,14 @@
-import type { UserConfig } from '@commitlint/types';
+import type { UserConfig } from "@commitlint/types";
 
 const config: UserConfig = {
-	extends: ['@commitlint/config-conventional'],
+	extends: ["@commitlint/config-conventional"],
 	rules: {
-		'subject-case': [2, 'always', 'sentence-case'],
-		'type-empty': [2, 'never'],
-		'type-enum': [
+		"subject-case": [2, "always", "sentence-case"],
+		"type-empty": [2, "never"],
+		"type-enum": [
 			2,
-			'always',
-			['build', 'chore', 'ci', 'feat', 'fix', 'perf', 'refactor', 'revert', 'style', 'test']
+			"always",
+			["build", "chore", "ci", "feat", "fix", "perf", "refactor", "revert", "style", "test"]
 		]
 	}
 };

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Attachment } from 'svelte/attachments';
-	import { ShaderMount } from '@paper-design/shaders';
-	import { CoverScenes, coverFragmentShader, type CoverScene } from '@/lib/cover-shader';
+	import type { Attachment } from "svelte/attachments";
+	import { ShaderMount } from "@paper-design/shaders";
+	import { CoverScenes, coverFragmentShader, type CoverScene } from "@/lib/cover-shader";
 
 	let { src, darkSrc }: { src: string; darkSrc?: string } = $props();
 
@@ -11,14 +11,14 @@
 	function mountDithering(src: string, scene: CoverScene): Attachment<HTMLDivElement> {
 		return (host) => {
 			const image = new Image();
-			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+			const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 			let shader: ShaderMount | undefined;
 
 			// Only the layer for the current theme animates; the other one is
 			// invisible, so it holds its last frame. Reduced motion holds both.
 			const updateSpeed = () => {
-				const isDark = document.documentElement.classList.contains('dark');
-				const isShowing = !darkSrc || isDark === (scene === 'dusk');
+				const isDark = document.documentElement.classList.contains("dark");
+				const isShowing = !darkSrc || isDark === (scene === "dusk");
 				shader?.setSpeed(isShowing && !reducedMotion.matches ? 1 : 0);
 			};
 
@@ -40,16 +40,16 @@
 			const themeObserver = new MutationObserver(updateSpeed);
 			themeObserver.observe(document.documentElement, {
 				attributes: true,
-				attributeFilter: ['class']
+				attributeFilter: ["class"]
 			});
-			reducedMotion.addEventListener('change', updateSpeed);
+			reducedMotion.addEventListener("change", updateSpeed);
 
-			image.addEventListener('load', mountShader, { once: true });
+			image.addEventListener("load", mountShader, { once: true });
 			image.src = src;
 
 			return () => {
-				image.removeEventListener('load', mountShader);
-				reducedMotion.removeEventListener('change', updateSpeed);
+				image.removeEventListener("load", mountShader);
+				reducedMotion.removeEventListener("change", updateSpeed);
 				themeObserver.disconnect();
 				shader?.dispose();
 			};
@@ -60,7 +60,7 @@
 <div class="relative size-full">
 	<div class="absolute inset-0">
 		<img {src} alt="" width="1344" class="size-full object-cover" />
-		<div {@attach mountDithering(src, 'day')} aria-hidden="true" class="absolute inset-0"></div>
+		<div {@attach mountDithering(src, "day")} aria-hidden="true" class="absolute inset-0"></div>
 	</div>
 	{#if darkSrc}
 		<div
@@ -68,7 +68,7 @@
 		>
 			<img src={darkSrc} alt="" width="1344" class="size-full object-cover" />
 			<div
-				{@attach mountDithering(darkSrc, 'dusk')}
+				{@attach mountDithering(darkSrc, "dusk")}
 				aria-hidden="true"
 				class="absolute inset-0"
 			></div>

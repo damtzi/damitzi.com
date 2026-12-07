@@ -1,12 +1,12 @@
 ---
-import type { GetStaticPaths } from 'astro';
-import BaseLayout from '@/layouts/base.astro';
-import Breadcrumbs from '@/components/shared/breadcrumbs.astro';
-import { TypographyH1, TypographyP } from '@/components/typography';
-import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "@/layouts/base.astro";
+import Breadcrumbs from "@/components/shared/breadcrumbs.astro";
+import { TypographyH1, TypographyP } from "@/components/typography";
+import { getCollection, render } from "astro:content";
 
 export const getStaticPaths = (async () => {
-	const recipes = await getCollection('recipes', ({ data }) => data.published);
+	const recipes = await getCollection("recipes", ({ data }) => data.published);
 	return recipes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }) satisfies GetStaticPaths;
 

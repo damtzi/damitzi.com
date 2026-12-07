@@ -1,46 +1,46 @@
 /* oxlint-disable no-console -- This CLI reports progress and recoverable provider failures. */
-import { createHash } from 'node:crypto';
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
+import { createHash } from "node:crypto";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
-const DISCOGS_USERNAME = 'damitzi__';
-const USER_AGENT = 'damitzi.com/1.0 +https://damitzi.com';
-const ROOT_DIRECTORY = fileURLToPath(new URL('../', import.meta.url));
-const CONTENT_DIRECTORY = path.join(ROOT_DIRECTORY, 'src/content/vinyls');
-const DEFAULT_OUTPUT_DIRECTORY = path.join(ROOT_DIRECTORY, '.vinyl-sync');
+const DISCOGS_USERNAME = "damitzi__";
+const USER_AGENT = "damitzi.com/1.0 +https://damitzi.com";
+const ROOT_DIRECTORY = fileURLToPath(new URL("../", import.meta.url));
+const CONTENT_DIRECTORY = path.join(ROOT_DIRECTORY, "src/content/vinyls");
+const DEFAULT_OUTPUT_DIRECTORY = path.join(ROOT_DIRECTORY, ".vinyl-sync");
 
 function removeDiscogsSuffix(value) {
-	return value.replace(/\s+\(\d+\)$/u, '').trim();
+	return value.replace(/\s+\(\d+\)$/u, "").trim();
 }
 
 function normalize(value) {
 	return removeDiscogsSuffix(value)
-		.normalize('NFKD')
-		.replace(/\p{Mark}/gu, '')
+		.normalize("NFKD")
+		.replace(/\p{Mark}/gu, "")
 		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '');
+		.replace(/[^a-z0-9]+/g, "");
 }
 
 function collectionKey(title, artists) {
-	return `${normalize(title)}::${artists.map(normalize).sort().join('::')}`;
+	return `${normalize(title)}::${artists.map(normalize).sort().join("::")}`;
 }
 
 function slugify(value) {
 	return removeDiscogsSuffix(value)
-		.normalize('NFKD')
-		.replace(/\p{Mark}/gu, '')
+		.normalize("NFKD")
+		.replace(/\p{Mark}/gu, "")
 		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/^-|-$/g, '');
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-|-$/g, "");
 }
 
 async function fetchWithRetry(url, init = {}, retries = 5) {
 	for (let attempt = 0; ; attempt++) {
 		const response = await fetch(url, {
 			...init,
-			headers: { 'User-Agent': USER_AGENT, ...init.headers }
+			headers: { "User-Agent": USER_AGENT, ...init.headers }
 		});
 
 		if (response.status !== 429 || attempt >= retries) {
@@ -50,7 +50,7 @@ async function fetchWithRetry(url, init = {}, retries = 5) {
 			return response;
 		}
 
-		const retryAfter = Number(response.headers.get('Retry-After')) || 2 ** attempt;
+		const retryAfter = Number(response.headers.get("Retry-After")) || 2 ** attempt;
 		await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
 	}
 }
@@ -60,7 +60,7 @@ async function fetchJson(url, init) {
 }
 
 function discogsHeaders() {
-	const headers = { Accept: 'application/vnd.discogs.v2.discogs+json' };
+	const headers = { Accept: "application/vnd.discogs.v2.discogs+json" };
 	if (process.env.DISCOGS_TOKEN) {
 		headers.Authorization = `Discogs token=${process.env.DISCOGS_TOKEN}`;
 	}
@@ -78,9 +78,9 @@ async function fetchDiscogsCollection() {
 		);
 		url.search = new URLSearchParams({
 			page: String(page),
-			per_page: '100',
-			sort: 'added',
-			sort_order: 'desc'
+			per_page: "100",
+			sort: "added",
+			sort_order: "desc"
 		}).toString();
 
 		const response = await fetchJson(url, { headers: discogsHeaders() });
@@ -100,11 +100,11 @@ async function fetchDiscogsRelease(releaseId) {
 
 async function readLocalCollection() {
 	const filenames = (await readdir(CONTENT_DIRECTORY)).filter((filename) =>
-		filename.endsWith('.json')
+		filename.endsWith(".json")
 	);
 	const records = await Promise.all(
 		filenames.map(async (filename) => {
-			const content = await readFile(path.join(CONTENT_DIRECTORY, filename), 'utf8');
+			const content = await readFile(path.join(CONTENT_DIRECTORY, filename), "utf8");
 			return { filename, data: JSON.parse(content) };
 		})
 	);
@@ -160,59 +160,59 @@ function matchScore(release, candidate) {
 }
 
 async function searchDeezer(release) {
-	const url = new URL('https://api.deezer.com/search/album');
+	const url = new URL("https://api.deezer.com/search/album");
 	url.search = new URLSearchParams({
 		q: `artist:"${removeDiscogsSuffix(release.artists[0])}" album:"${release.title}"`,
-		limit: '10'
+		limit: "10"
 	}).toString();
 	const response = await fetchJson(url);
 
 	return response.data.map((album) => ({
-		provider: 'deezer',
+		provider: "deezer",
 		sourceId: String(album.id),
 		title: album.title,
 		artist: album.artist.name,
-		released: album.release_date ?? '',
+		released: album.release_date ?? "",
 		sourceUrl: album.link,
 		imageUrl: album.cover_xl
 	}));
 }
 
 async function searchItunes(release) {
-	const url = new URL('https://itunes.apple.com/search');
+	const url = new URL("https://itunes.apple.com/search");
 	url.search = new URLSearchParams({
 		term: `${removeDiscogsSuffix(release.artists[0])} ${release.title}`,
-		entity: 'album',
-		limit: '10'
+		entity: "album",
+		limit: "10"
 	}).toString();
 	const response = await fetchJson(url);
 
 	return response.results.map((album) => ({
-		provider: 'apple-music',
+		provider: "apple-music",
 		sourceId: String(album.collectionId),
 		title: album.collectionName,
 		artist: album.artistName,
-		released: album.releaseDate ?? '',
+		released: album.releaseDate ?? "",
 		sourceUrl: album.collectionViewUrl,
-		imageUrl: album.artworkUrl100.replace(/\d+x\d+bb/u, '1000x1000bb')
+		imageUrl: album.artworkUrl100.replace(/\d+x\d+bb/u, "1000x1000bb")
 	}));
 }
 
 async function searchCoverArtArchive(release) {
-	const url = new URL('https://musicbrainz.org/ws/2/release-group');
+	const url = new URL("https://musicbrainz.org/ws/2/release-group");
 	url.search = new URLSearchParams({
 		query: `artist:"${removeDiscogsSuffix(release.artists[0])}" AND releasegroup:"${release.title}"`,
-		fmt: 'json',
-		limit: '10'
+		fmt: "json",
+		limit: "10"
 	}).toString();
 	const response = await fetchJson(url);
 
-	return response['release-groups'].map((group) => ({
-		provider: 'cover-art-archive',
+	return response["release-groups"].map((group) => ({
+		provider: "cover-art-archive",
 		sourceId: group.id,
 		title: group.title,
-		artist: group['artist-credit'].map(({ name }) => name).join(', '),
-		released: group['first-release-date'] ?? '',
+		artist: group["artist-credit"].map(({ name }) => name).join(", "),
+		released: group["first-release-date"] ?? "",
 		sourceUrl: `https://musicbrainz.org/release-group/${group.id}`,
 		imageUrl: `https://coverartarchive.org/release-group/${group.id}/front-1000`
 	}));
@@ -229,9 +229,9 @@ async function searchProvider(provider, search, release) {
 
 async function findCoverCandidates(release) {
 	const candidateGroups = await Promise.all([
-		searchProvider('Deezer', searchDeezer, release),
-		searchProvider('Apple Music', searchItunes, release),
-		searchProvider('Cover Art Archive', searchCoverArtArchive, release)
+		searchProvider("Deezer", searchDeezer, release),
+		searchProvider("Apple Music", searchItunes, release),
+		searchProvider("Cover Art Archive", searchCoverArtArchive, release)
 	]);
 
 	return candidateGroups
@@ -243,7 +243,7 @@ async function findCoverCandidates(release) {
 }
 
 function safeFilename(value) {
-	return value.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+	return value.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
 }
 
 async function downloadCandidate(candidate, index, directory) {
@@ -255,12 +255,12 @@ async function downloadCandidate(candidate, index, directory) {
 			.resize({
 				width: 1000,
 				height: 1000,
-				fit: 'inside',
+				fit: "inside",
 				withoutEnlargement: true
 			})
 			.webp({ quality: 82, effort: 6, smartSubsample: true })
 			.toBuffer({ resolveWithObject: true });
-		const filename = `${String(index + 1).padStart(2, '0')}-${safeFilename(candidate.provider)}.webp`;
+		const filename = `${String(index + 1).padStart(2, "0")}-${safeFilename(candidate.provider)}.webp`;
 		await writeFile(path.join(directory, filename), data);
 
 		return {
@@ -268,7 +268,7 @@ async function downloadCandidate(candidate, index, directory) {
 			filename,
 			width: info.width,
 			height: info.height,
-			sha256: createHash('sha256').update(data).digest('hex')
+			sha256: createHash("sha256").update(data).digest("hex")
 		};
 	} catch (error) {
 		console.warn(`${candidate.provider} cover download failed: ${error.message}`);
@@ -284,7 +284,7 @@ function createRecord(release, collectionItem, slug) {
 		labels: release.labels.map(({ name }) => name),
 		formats: release.formats.map(({ name }) => name),
 		genres: release.genres,
-		released: release.released || String(release.year || ''),
+		released: release.released || String(release.year || ""),
 		added: collectionItem.date_added,
 		cover: `../../assets/vinyls/${slug}.webp`
 	};
@@ -307,7 +307,7 @@ async function prepareRelease(collectionItem, outputDirectory) {
 	await mkdir(directory, { recursive: true });
 
 	const record = createRecord(release, collectionItem, slug);
-	await writeFile(path.join(directory, 'record.json'), `${JSON.stringify(record, null, '\t')}\n`);
+	await writeFile(path.join(directory, "record.json"), `${JSON.stringify(record, null, "\t")}\n`);
 
 	const candidates = await findCoverCandidates(record);
 	const downloadedCandidates = (
@@ -319,10 +319,10 @@ async function prepareRelease(collectionItem, outputDirectory) {
 		slug,
 		discogsReleaseId: release.id,
 		discogsUrl: release.uri,
-		record: path.relative(ROOT_DIRECTORY, path.join(directory, 'record.json')),
+		record: path.relative(ROOT_DIRECTORY, path.join(directory, "record.json")),
 		candidates: downloadedCandidates
 	};
-	await writeFile(path.join(directory, 'manifest.json'), `${JSON.stringify(result, null, '\t')}\n`);
+	await writeFile(path.join(directory, "manifest.json"), `${JSON.stringify(result, null, "\t")}\n`);
 
 	return result;
 }
@@ -352,19 +352,19 @@ async function main() {
 		releases
 	};
 	await writeFile(
-		path.join(outputDirectory, 'manifest.json'),
-		`${JSON.stringify(manifest, null, '\t')}\n`
+		path.join(outputDirectory, "manifest.json"),
+		`${JSON.stringify(manifest, null, "\t")}\n`
 	);
 
 	console.log(
 		`Compared ${collection.length} Discogs records with ${localCollection.records.length} local records.`
 	);
 	if (releases.length === 0) {
-		console.log('No incoming records found.');
+		console.log("No incoming records found.");
 		return;
 	}
 
-	console.log(`Prepared ${releases.length} incoming record${releases.length === 1 ? '' : 's'}:`);
+	console.log(`Prepared ${releases.length} incoming record${releases.length === 1 ? "" : "s"}:`);
 	for (const release of releases) {
 		console.log(`\n${release.slug} (${release.discogsUrl})`);
 		for (const candidate of release.candidates) {
@@ -373,7 +373,7 @@ async function main() {
 			);
 		}
 	}
-	console.log(`\nReview files in ${path.relative(ROOT_DIRECTORY, outputDirectory) || '.'}.`);
+	console.log(`\nReview files in ${path.relative(ROOT_DIRECTORY, outputDirectory) || "."}.`);
 }
 
 await main();

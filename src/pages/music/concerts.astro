@@ -1,13 +1,13 @@
 ---
-import BaseLayout from '@/layouts/base.astro';
-import Breadcrumbs from '@/components/shared/breadcrumbs.astro';
-import { TypographyH1 } from '@/components/typography';
-import { dateFormatter } from '@/lib/utils';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from "@/layouts/base.astro";
+import Breadcrumbs from "@/components/shared/breadcrumbs.astro";
+import { TypographyH1 } from "@/components/typography";
+import { dateFormatter } from "@/lib/utils";
+import { getCollection, type CollectionEntry } from "astro:content";
 
-type Concert = CollectionEntry<'concerts'>['data'];
+type Concert = CollectionEntry<"concerts">["data"];
 
-const concerts = (await getCollection('concerts')).map((entry) => entry.data);
+const concerts = (await getCollection("concerts")).map((entry) => entry.data);
 
 // Sort concerts by date (newest first)
 const sortedConcerts = concerts.sort((a, b) => b.date.getTime() - a.date.getTime());

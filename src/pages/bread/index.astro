@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '@/layouts/base.astro';
-import Breadcrumbs from '@/components/shared/breadcrumbs.astro';
-import Arrow from '@/components/shared/arrow.astro';
-import Link from '@/components/shared/link.astro';
-import { TypographyH1 } from '@/components/typography';
-import { getCollection } from 'astro:content';
+import BaseLayout from "@/layouts/base.astro";
+import Breadcrumbs from "@/components/shared/breadcrumbs.astro";
+import Arrow from "@/components/shared/arrow.astro";
+import Link from "@/components/shared/link.astro";
+import { TypographyH1 } from "@/components/typography";
+import { getCollection } from "astro:content";
 
-const recipes = await getCollection('recipes', ({ data }) => data.published);
+const recipes = await getCollection("recipes", ({ data }) => data.published);
 ---
 
 <BaseLayout title="Bread" description="Sourdough recipes I bake at home.">

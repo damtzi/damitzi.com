@@ -1,5 +1,5 @@
 ---
-import { vinylListingPath, type VinylSortId } from '@/lib/vinyls';
+import { vinylListingPath, type VinylSortId } from "@/lib/vinyls";
 
 interface Props {
 	sort: VinylSortId;
@@ -17,7 +17,7 @@ const prevHref = currentPage > 1 ? vinylListingPath(sort, currentPage - 1) : und
 const nextHref = currentPage < lastPage ? vinylListingPath(sort, currentPage + 1) : undefined;
 
 const linkClass =
-	'rounded-xs px-2 py-1 transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+	"rounded-xs px-2 py-1 transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 ---
 
 <div class="flex flex-col items-center gap-3 text-sm sm:flex-row sm:justify-between">
@@ -26,11 +26,11 @@ const linkClass =
 		<ul class="flex items-center gap-1">
 			<li>
 				{prevHref ? (
-					<a href={prevHref} rel="prev" class:list={[linkClass, 'text-muted hover:text-accent']}>
+					<a href={prevHref} rel="prev" class:list={[linkClass, "text-muted hover:text-accent"]}>
 						Previous
 					</a>
 				) : (
-					<span class:list={[linkClass, 'text-muted opacity-40']} aria-hidden="true">
+					<span class:list={[linkClass, "text-muted opacity-40"]} aria-hidden="true">
 						Previous
 					</span>
 				)}
@@ -38,12 +38,12 @@ const linkClass =
 			{pages.map((page) => <li>
 				<a
 					href={vinylListingPath(sort, page)}
-					aria-current={page === currentPage ? 'page' : undefined}
+					aria-current={page === currentPage ? "page" : undefined}
 					aria-label={`Page ${page}`}
 					class:list={[
 						linkClass,
-						'tabular-nums',
-						page === currentPage ? 'bg-pure-blue text-baby-powder' : 'text-muted hover:text-accent'
+						"tabular-nums",
+						page === currentPage ? "bg-pure-blue text-baby-powder" : "text-muted hover:text-accent"
 					]}
 				>
 					{page}
@@ -51,11 +51,11 @@ const linkClass =
 			</li>)}
 			<li>
 				{nextHref ? (
-					<a href={nextHref} rel="next" class:list={[linkClass, 'text-muted hover:text-accent']}>
+					<a href={nextHref} rel="next" class:list={[linkClass, "text-muted hover:text-accent"]}>
 						Next
 					</a>
 				) : (
-					<span class:list={[linkClass, 'text-muted opacity-40']} aria-hidden="true"> Next </span>
+					<span class:list={[linkClass, "text-muted opacity-40"]} aria-hidden="true"> Next </span>
 				)}
 			</li>
 		</ul>

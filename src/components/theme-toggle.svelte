@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { HugeiconsIcon } from '@hugeicons/svelte';
-	import { Moon02Icon, Sun01Icon } from '@hugeicons/core-free-icons';
+	import { HugeiconsIcon } from "@hugeicons/svelte";
+	import { Moon02Icon, Sun01Icon } from "@hugeicons/core-free-icons";
 
 	const toggleTheme = () => {
-		const isDark = document.documentElement.classList.toggle('dark');
-		localStorage.setItem('theme', isDark ? 'dark' : 'light');
+		const isDark = document.documentElement.classList.toggle("dark");
+		localStorage.setItem("theme", isDark ? "dark" : "light");
 	};
 </script>
 

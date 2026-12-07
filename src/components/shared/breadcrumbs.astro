@@ -10,10 +10,10 @@ interface Props {
 const { labels = {}, path = Astro.url.pathname } = Astro.props;
 
 const currentPath = path;
-const segments = currentPath.split('/').filter((segment) => segment !== '');
+const segments = currentPath.split("/").filter((segment) => segment !== "");
 
 const breadcrumbPaths = segments.map((segment, index) => {
-	const href = `/${segments.slice(0, index + 1).join('/')}`;
+	const href = `/${segments.slice(0, index + 1).join("/")}`;
 
 	return {
 		name: labels[segment] ?? segment,
@@ -24,7 +24,7 @@ const breadcrumbPaths = segments.map((segment, index) => {
 	};
 });
 
-breadcrumbPaths.unshift({ name: 'home', href: '/', segment: '', capitalize: true });
+breadcrumbPaths.unshift({ name: "home", href: "/", segment: "", capitalize: true });
 ---
 
 <nav aria-label="Breadcrumb" class="py-3">
@@ -32,7 +32,7 @@ breadcrumbPaths.unshift({ name: 'home', href: '/', segment: '', capitalize: true
 		{breadcrumbPaths.map((path, index) => <li class="flex items-center">
 			{index > 0 && <div class="mx-3 h-1.5 w-1.5 rounded-full bg-pure-blue" />}
 			{index === breadcrumbPaths.length - 1 ? (
-				<span class:list={['text-foreground', { capitalize: path.capitalize }]}>
+				<span class:list={["text-foreground", { capitalize: path.capitalize }]}>
 					{path.name}
 				</span>
 			) : (
@@ -40,7 +40,7 @@ breadcrumbPaths.unshift({ name: 'home', href: '/', segment: '', capitalize: true
 					href={path.href}
 					data-breadcrumb={path.segment}
 					class:list={[
-						'text-muted transition-colors duration-150 ease-out hover:text-accent focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+						"text-muted transition-colors duration-150 ease-out hover:text-accent focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
 						{ capitalize: path.capitalize }
 					]}
 				>

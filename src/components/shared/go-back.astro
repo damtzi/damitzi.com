@@ -5,14 +5,14 @@ interface Props {
 	text?: string;
 }
 
-const { class: className, fallbackPath, text = 'Go Back' } = Astro.props;
+const { class: className, fallbackPath, text = "Go Back" } = Astro.props;
 ---
 
 <div>
 	<a
 		href={fallbackPath}
 		data-go-back
-		class:list={['group inline-flex items-center px-1 py-1.5 transition', className]}
+		class:list={["group inline-flex items-center px-1 py-1.5 transition", className]}
 	>
 		<svg
 			class="mr-2 -ml-1 stroke-foreground stroke-2"
@@ -30,21 +30,21 @@ const { class: className, fallbackPath, text = 'Go Back' } = Astro.props;
 </div>
 
 <script>
-	import { supportsViewTransitions } from 'astro:transitions/client';
+	import { supportsViewTransitions } from "astro:transitions/client";
 
 	if (supportsViewTransitions) {
-		document.addEventListener('astro:page-load', initGoBack);
+		document.addEventListener("astro:page-load", initGoBack);
 	} else {
 		initGoBack();
 	}
 
 	function initGoBack() {
-		const backButton = document.querySelector('[data-go-back]');
+		const backButton = document.querySelector("[data-go-back]");
 		const hasHistory = history.length > 1;
 		const referrer = document.referrer;
 		const isSameOrigin = referrer && new URL(referrer).origin === window.location.origin;
 
-		backButton?.addEventListener('click', (e) => {
+		backButton?.addEventListener("click", (e) => {
 			if (hasHistory && isSameOrigin) {
 				e.preventDefault();
 				history.back();

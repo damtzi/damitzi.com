@@ -1,36 +1,36 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
-import BaseLayout from '@/layouts/base.astro';
-import Link from '@/components/shared/link.astro';
-import { TypographyH1, TypographyH2, TypographyP } from '@/components/typography';
-import VinylPng from '@/assets/black-vinyl.png';
-import CdPng from '@/assets/clear-cd.png';
-import { workExperience } from '@/data/work-experience';
-import GitHubContributions from '@/components/github-contributions.astro';
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+import Link from "@/components/shared/link.astro";
+import { TypographyH1, TypographyH2, TypographyP } from "@/components/typography";
+import VinylPng from "@/assets/black-vinyl.png";
+import CdPng from "@/assets/clear-cd.png";
+import { workExperience } from "@/data/work-experience";
+import GitHubContributions from "@/components/github-contributions.astro";
 
-const releases = (await getCollection('vinyls'))
+const releases = (await getCollection("vinyls"))
 	.sort((a, b) => b.data.added.getTime() - a.data.added.getTime())
 	.slice(0, 4);
 
-const isVinyl = (formats: string[]) => formats.includes('Vinyl');
+const isVinyl = (formats: string[]) => formats.includes("Vinyl");
 const additionalWork = [
-	...workExperience.filter((entry) => entry.homepageSection === 'additional'),
+	...workExperience.filter((entry) => entry.homepageSection === "additional"),
 	{
-		company: 'Fundacja Kompetencji Cyfrowych',
-		period: 'Jan 2026 — Sep 2026',
-		role: 'Fullstack Engineer',
-		website: 'https://www.cyfrowe.org/',
-		icon: '/company-icons/cyfrowe.png'
+		company: "Fundacja Kompetencji Cyfrowych",
+		period: "Jan 2026 — Sep 2026",
+		role: "Fullstack Engineer",
+		website: "https://www.cyfrowe.org/",
+		icon: "/company-icons/cyfrowe.png"
 	}
 ];
 const workSections = [
 	{
-		title: 'Experience',
-		entries: workExperience.filter((entry) => entry.homepageSection !== 'additional')
+		title: "Experience",
+		entries: workExperience.filter((entry) => entry.homepageSection !== "additional")
 	},
 	{
-		title: 'Additional Work',
+		title: "Additional Work",
 		entries: additionalWork
 	}
 ];
@@ -118,7 +118,7 @@ const workSections = [
 						/>
 						<Image
 							src={isVinyl(release.data.formats) ? VinylPng : CdPng}
-							alt={isVinyl(release.data.formats) ? 'A black vinyl record' : 'A clear CD'}
+							alt={isVinyl(release.data.formats) ? "A black vinyl record" : "A clear CD"}
 							width={200}
 							height={200}
 							widths={[200, 400]}
