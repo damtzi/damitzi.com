@@ -1,5 +1,5 @@
 import mdx from "@astrojs/mdx";
-import svelte from "@astrojs/svelte";
+import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
@@ -10,7 +10,7 @@ export default defineConfig({
 	output: "static",
 	site: "https://damitzi.com",
 	compressHTML: true,
-	integrations: [varlockAstroIntegration(), svelte(), mdx()],
+	integrations: [varlockAstroIntegration(), react(), mdx()],
 
 	adapter: cloudflare({
 		imageService: "compile"
