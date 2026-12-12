@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"plugins": ["typescript", "unicorn", "react"],
+	"plugins": ["typescript", "unicorn"],
 	"categories": {
 		"correctness": "off"
 	},
@@ -125,6 +125,13 @@
 			"files": ["**/*.astro"],
 			"env": {
 				"astro": true
+			}
+		},
+		{
+			"files": ["**/*.svelte"],
+			"rules": {
+				"no-inner-declarations": "off",
+				"no-self-assign": "off"
 			}
 		}
 	]
