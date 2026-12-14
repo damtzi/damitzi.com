@@ -123,8 +123,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CF_SEND_TELEMETRY: "false"
+        # cf logs to stderr; pipefail keeps a failed upload from passing through tee.
         run: |
-          pnpm cf workers versions create --prebuilt --preview-alias pr-${{ github.event.pull_request.number }} --message "Preview PR #${{ github.event.pull_request.number }} (${{ github.event.pull_request.head.sha }})" | tee /tmp/cf-output.txt
+          set -o pipefail
+          pnpm cf workers versions create --prebuilt --preview-alias pr-${{ github.event.pull_request.number }} --message "Preview PR #${{ github.event.pull_request.number }} (${{ github.event.pull_request.head.sha }})" 2>&1 | tee /tmp/cf-output.txt
           echo "deployment-url=$(grep -oP 'Version Preview Alias URL: \K\S+' /tmp/cf-output.txt)" >> "$GITHUB_OUTPUT"
 
       - name: Comment preview URL
