@@ -81,7 +81,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: worker-build
-          path: dist/client
+          path: .cloudflare/output
           include-hidden-files: true
 
   preview:
@@ -115,15 +115,17 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: worker-build
-          path: dist/client
+          path: .cloudflare/output
 
       - name: Upload preview version
         id: preview
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: versions upload --config dist/client/wrangler.json --preview-alias pr-${{ github.event.pull_request.number }} --message "Preview PR #${{ github.event.pull_request.number }} (${{ github.event.pull_request.head.sha }})"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_SEND_TELEMETRY: "false"
+        run: |
+          pnpm cf workers versions create --prebuilt --preview-alias pr-${{ github.event.pull_request.number }} --message "Preview PR #${{ github.event.pull_request.number }} (${{ github.event.pull_request.head.sha }})" | tee /tmp/cf-output.txt
+          echo "deployment-url=$(grep -oP 'Version Preview Alias URL: \K\S+' /tmp/cf-output.txt)" >> "$GITHUB_OUTPUT"
 
       - name: Comment preview URL
         uses: actions/github-script@v8
@@ -186,16 +188,16 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: worker-build
-          path: dist/client
+          path: .cloudflare/output
 
       - name: Read commit message
         id: commit
-        # Double quotes would end the quoted --message argument passed to wrangler.
+        # Double quotes would end the quoted --message argument passed to cf.
         run: echo "message=$(git log -1 --pretty=%s | tr -d '"')" >> "$GITHUB_OUTPUT"
 
       - name: Deploy Worker
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --config dist/client/wrangler.json --message "${{ steps.commit.outputs.message }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_SEND_TELEMETRY: "false"
+        run: pnpm cf deploy --prebuilt --message "${{ steps.commit.outputs.message }}"
