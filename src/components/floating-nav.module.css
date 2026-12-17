@@ -74,6 +74,12 @@
 	--pill-h: 44px;
 
 	translate: -50% var(--gutter);
+	/* The box spans the full open panel even when closed; let the pointer
+	   through to the page and only catch it on the visible, clipped content. */
+	pointer-events: none;
+}
+.menu > .surface {
+	pointer-events: auto;
 }
 
 /* The surface and its shadow are a separate layer behind the content, clipped
