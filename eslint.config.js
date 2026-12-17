@@ -1,6 +1,6 @@
 import eslintPluginAstro from "eslint-plugin-astro";
 import eslintPluginOxlint from "eslint-plugin-oxlint";
-import eslintPluginSvelte from "eslint-plugin-svelte";
+import eslintPluginReactHooks from "eslint-plugin-react-hooks";
 import { includeIgnoreFile } from "@eslint/compat";
 import { fileURLToPath } from "node:url";
 import eslintPluginUnicorn from "eslint-plugin-unicorn";
@@ -18,16 +18,7 @@ export default defineConfig(
 	js.configs.recommended,
 	...ts.configs.recommended,
 	...eslintPluginAstro.configs.recommended,
-	...eslintPluginSvelte.configs.recommended,
-	{
-		files: ["**/*.svelte"],
-		languageOptions: {
-			parserOptions: {
-				extraFileExtensions: [".svelte"],
-				parser: ts.parser
-			}
-		}
-	},
+	eslintPluginReactHooks.configs.flat.recommended,
 	prettier,
 	{
 		languageOptions: {

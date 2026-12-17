@@ -4,7 +4,7 @@
 
 - Node.js 24.x (LTS) and pnpm 10.33.2 (pinned via `packageManager` in package.json).
 - Orbs ship Node 20; `.agents/setup` upgrades to Node 24 automatically.
-- Framework: Astro 7 (static output for Cloudflare) with Svelte + MDX integrations,
+- Framework: Astro 7 (static output for Cloudflare) with React + MDX integrations,
   Tailwind CSS v4.
 
 ## Commands
@@ -14,7 +14,7 @@
 - `pnpm build` — production build (static export for Cloudflare)
 - `pnpm check` — Astro/TypeScript typecheck (no secrets needed)
 - `pnpm lint` — oxlint + eslint + `astro check` + vinyl cover validation + oxfmt
-- `pnpm format` / `pnpm format:check` — oxfmt (including Astro and Svelte)
+- `pnpm format` / `pnpm format:check` — oxfmt (including Astro and React)
 - `pnpm lint:fix` — oxlint --fix + eslint --fix
 
 ## Secrets and the build

@@ -26,14 +26,14 @@ local values. `.env.local` is gitignored; it can also contain the optional
 
 The project uses Oxc for linting and formatting, with ESLint for template checks:
 
-- [Oxlint](https://oxc.rs/docs/guide/usage/linter) lints JavaScript, TypeScript, and
-  script blocks in Astro and Svelte files.
-- ESLint keeps the Astro and Svelte template rules that Oxlint does not support.
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter) lints JavaScript, TypeScript, TSX, and
+  script blocks in Astro files.
+- ESLint keeps the Astro template and React Hooks rules that Oxlint does not support.
   Rules handled by Oxlint are disabled in ESLint.
 - [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) formats supported files,
-  including JavaScript, TypeScript, Astro, Svelte, JSON, CSS, Markdown, MDX, and
+  including JavaScript, TypeScript, Astro, TSX, JSON, CSS, Markdown, MDX, and
   YAML. Astro formatting requires the `@astrojs/compiler-rs` development dependency.
-- `astro check` provides Astro, Svelte, and TypeScript diagnostics.
+- `astro check` provides Astro and TypeScript diagnostics.
 
 Use `pnpm lint` to run all checks, `pnpm lint:fix` to fix lint issues, and
 `pnpm format` to format all supported files.
@@ -61,7 +61,7 @@ no larger than 1000×1000 or 500 KiB. It runs as part of `pnpm lint` and CI.
 To build the website, I'm using:
 
 - [Astro](https://astro.build/)
-- [Svelte](https://svelte.dev/)
+- [React](https://react.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [pnpm](https://pnpm.io/)
