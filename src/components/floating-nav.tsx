@@ -82,7 +82,10 @@ export default function FloatingNav({ pathname }: { pathname: string }) {
 			)}
 			data-open={isOpen}
 		>
-			<div className={cn(styles.surface, "bg-elevated text-foreground")}>
+			<div className={styles.backdrop} aria-hidden="true">
+				<div className={cn(styles.surface, "bg-elevated")}></div>
+			</div>
+			<div className={cn(styles.surface, "text-foreground")}>
 				<nav
 					id="primary-navigation"
 					aria-label="Primary"

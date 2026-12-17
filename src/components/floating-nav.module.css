@@ -74,19 +74,32 @@
 	--pill-h: 44px;
 
 	translate: -50% var(--gutter);
+}
+
+/* The surface and its shadow are a separate layer behind the content, clipped
+   in sync with it. Safari drops the filter, and stalls the links' reveal,
+   when animating descendants sit inside a drop-shadow'd element.
+   https://bugs.webkit.org/show_bug.cgi?id=219729 */
+.backdrop {
+	position: absolute;
+	inset: 0;
 	/* drop-shadow, not box-shadow: it follows the clipped shape. clip-path
 	   also eats borders, so the hairline rim is a tight drop-shadow too:
 	   rim, contact shadow that anchors it, ambient lift. */
 	filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.4)) drop-shadow(0 2px 4px rgb(0 0 0 / 0.08))
 		drop-shadow(0 12px 28px rgb(0 0 0 / 0.14));
 }
+.backdrop .surface {
+	height: 100%;
+}
 /* A black shadow vanishes on the near-black page, so dark mode leans on a
    light rim instead. */
-:global(.dark) .menu {
+:global(.dark) .backdrop {
 	filter: drop-shadow(0 0 0.5px rgb(255 255 255 / 0.45)) drop-shadow(0 12px 28px rgb(0 0 0 / 0.6));
 }
 
 .surface {
+	position: relative;
 	box-sizing: border-box;
 	width: calc(11rem + 2 * var(--gutter));
 	padding: var(--gutter);
