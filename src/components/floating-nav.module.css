@@ -104,20 +104,34 @@
 	filter: drop-shadow(0 0 0.5px rgb(255 255 255 / 0.45)) drop-shadow(0 12px 28px rgb(0 0 0 / 0.6));
 }
 
+/* The clip morphs from the pill (0) to the full panel (1) by transitioning
+   --open, not clip-path itself. Chrome runs clip-path transitions on the
+   compositor and doesn't redraw the backdrop's drop-shadow until they end, so
+   the shadow sat clipped to the pill and then jumped out. A custom property
+   animates on the main thread, so the shadow follows every frame. */
+@property --open {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
 .surface {
+	--closed-top: calc(100% - var(--gutter) - var(--pill-h));
+	--closed-side: calc(50% - var(--pill-w) / 2);
+
 	position: relative;
 	box-sizing: border-box;
 	width: calc(11rem + 2 * var(--gutter));
 	padding: var(--gutter);
 	clip-path: inset(
-		calc(100% - var(--gutter) - var(--pill-h)) calc(50% - var(--pill-w) / 2) var(--gutter)
-			calc(50% - var(--pill-w) / 2) round 22px
+		calc(var(--closed-top) + (var(--gutter) - var(--closed-top)) * var(--open))
+			calc(var(--closed-side) + (var(--gutter) - var(--closed-side)) * var(--open)) var(--gutter)
+			round calc(22px - 2px * var(--open))
 	);
-	transition: clip-path 440ms var(--spring-close);
+	transition: --open 440ms var(--spring-close);
 }
 [data-open="true"] .surface {
-	clip-path: inset(var(--gutter) round 20px);
-	transition: clip-path 820ms var(--spring-open);
+	--open: 1;
+	transition: --open 820ms var(--spring-open);
 }
 
 /* Links: on open each one surfaces as the edge passes it; on close they all
