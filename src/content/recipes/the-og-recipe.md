@@ -20,7 +20,7 @@ Based on [The Bread Code’s sourdough video](https://www.youtube.com/watch?v=yY
 - [_evening_] prepare the bread base with 500g\* / 350ml ratio (autolyse)
 - [_morning_] add 100g/10g of sourdough starter / salt ratio to the bread base
 - [_evening_] form the dough and leave it covered in the basket for ~1hr, afterwards leave it in the fridge till the morning
-- [_morning_] score the dough and bake it in the over for 30min covered and ~18min uncovered at 230°C
+- [_morning_] score the dough and bake it in the oven for 30min covered and ~18min uncovered at 230°C
 
 ## Tips
 
