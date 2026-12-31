@@ -3,10 +3,10 @@
 		{
 			"id": 1,
 			"title": "damitzi.com",
-			"description": "My personal portfolio website built with SvelteKit, showcasing my projects, experience, skills, and favorite hobbies. Features a modern design with dark mode support and responsive layout.",
+			"description": "My personal portfolio website built with Astro and React, showcasing my projects, experience, skills, and favorite hobbies. Features a modern design with dark mode support and responsive layout.",
 			"link": "https://damitzi.com",
 			"githubUrl": "https://github.com/damtzi/damitzi.com",
-			"tech": ["SvelteKit", "Tailwind CSS", "TypeScript", "Svelte", "Cloudflare", "pnpm"]
+			"tech": ["Astro", "React", "Tailwind CSS", "TypeScript", "Cloudflare", "pnpm"]
 		}
 	],
 	"work": [
